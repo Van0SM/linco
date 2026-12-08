@@ -8,7 +8,6 @@ from pydantic import (
     NonNegativeFloat,
     model_validator,
 )
-from pydantic_core.core_schema import none_schema
 
 class ConnectivityStats(BaseModel):
     """Reresent a connection stats for an external node."""
