@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Self
 
 from pydantic import (
@@ -10,9 +11,10 @@ from pydantic import (
 class DnsStats(BaseModel):
     """Represent DNS query statistics."""
 
-    domain: str # TODO: make a conf-file to make a list of domains to use
+    timestamp: datetime
+    domain: str # TODO: make a list of available domains to use
     success: bool
-    response_time_ms: int | None = None
+    response_time_ms: float | None = None
 
     @model_validator(mode="after")
     def check_response_time(self) -> Self:

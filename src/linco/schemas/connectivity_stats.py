@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Self
 
 from pydantic import (
@@ -14,6 +15,7 @@ class ConnectivityStats(BaseModel):
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
+    timestamp: datetime
     target: IPvAnyAddress
     packets_transmitted: int = Field(ge=0)
     packets_received: int = Field(ge=0)

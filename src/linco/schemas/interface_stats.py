@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict
 
 class InterfaceStats(BaseModel):
@@ -5,6 +7,7 @@ class InterfaceStats(BaseModel):
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
+    timestamp: datetime
     name: str
     isup: bool
     rx_bytes: int
