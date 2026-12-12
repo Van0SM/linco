@@ -11,6 +11,8 @@ from pydantic import (
 class DnsStats(BaseModel):
     """Represent DNS query statistics."""
 
+    model_config = ConfigDict(frozen=True, extra="forbid",)
+
     timestamp: datetime
     domain: str # TODO: make a list of available domains to use
     success: bool
