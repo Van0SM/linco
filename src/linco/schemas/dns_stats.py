@@ -16,7 +16,7 @@ class DnsStats(BaseModel):
     timestamp: datetime
     domain: str # TODO: make a list of available domains to use
     success: bool
-    response_time_ms: float | None = None
+    response_time_ms: NonNegativeFloat | None = None
 
     @model_validator(mode="after")
     def check_response_time(self) -> Self:
