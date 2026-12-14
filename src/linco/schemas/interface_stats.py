@@ -1,6 +1,11 @@
 from datetime import datetime
+from typing_extensions import Self
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    NonNegativeInt,
+)
 
 class InterfaceStats(BaseModel):
     """Represent network interface statistics."""
@@ -10,9 +15,11 @@ class InterfaceStats(BaseModel):
     timestamp: datetime
     name: str
     isup: bool
-    rx_bytes: int
-    tx_bytes: int
-    rx_packets: int
-    tx_packets: int
-    rx_errors: int
-    tx_errors: int
+    tx_bytes: NonNegativeInt
+    tx_packets: NonNegativeInt
+    tx_errors: NonNegativeInt
+    rx_errors: NonNegativeInt
+    rx_bytes: NonNegativeInt
+    rx_packets: NonNegativeInt
+
+
