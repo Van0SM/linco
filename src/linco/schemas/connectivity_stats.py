@@ -33,7 +33,11 @@ class ConnectivityStats(BaseModel):
     def packet_loss_percent(self) -> float | None:
         if self.packets_transmitted == 0:
             return None
-        return round((
-            (self.packets_transmitted - self.packets_received)
-            / self.packets_transmitted
-            * 100),2)
+        return round(
+            (
+                (self.packets_transmitted - self.packets_received)
+                / self.packets_transmitted
+                * 100
+            ),
+            2
+        )
