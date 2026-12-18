@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from ipaddress import IPv4Address
 
 from linco.schemas import connectivity_stats
 
@@ -52,7 +53,7 @@ INTERFACE_STATS_ZERO_KWARGS = {
 
 CONNECTIVITY_STATS_VALID_KWARGS = {
         "timestamp": datetime.now(timezone.utc),
-        "target": "8.8.8.8",
+        "target": IPv4Address("8.8.8.8"),
         "packets_transmitted": 5,
         "packets_received": 2,
         "avg_rtt_ms": 5.3,
@@ -60,7 +61,7 @@ CONNECTIVITY_STATS_VALID_KWARGS = {
 
 CONNECTIVITY_STATS_ZERO_KWARGS = {
         "timestamp": datetime.now(timezone.utc),
-        "target": "8.8.8.8",
+        "target": IPv4Address("8.8.8.8"),
         "packets_transmitted": 0,
         "packets_received": 0,
     }
